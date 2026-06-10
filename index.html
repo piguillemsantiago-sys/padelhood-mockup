@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padelhood — Mockup landing (concepto)</title>
+<style>
+  :root{
+    --azul:#4253f0;
+    --azul-osc:#2f3cc4;
+    --navy:#252e66;
+    --navy-osc:#1b2250;
+    --lima:#d9e94f;
+    --blanco:#ffffff;
+    --gris:#aab0d8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:var(--azul);
+    color:var(--blanco);
+    overflow-x:hidden;
+  }
+
+  /* etiqueta de concepto */
+  .badge-concepto{
+    position:fixed;top:14px;right:14px;z-index:99;
+    background:rgba(27,34,80,.9);
+    border:1px solid var(--lima);
+    color:var(--lima);
+    font-size:11px;letter-spacing:2px;font-weight:700;
+    padding:6px 12px;border-radius:20px;
+  }
+
+  /* nav */
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 5vw;position:sticky;top:0;z-index:90;
+    background:rgba(66,83,240,.92);backdrop-filter:blur(8px);
+  }
+  .logo{font-size:24px;font-weight:800;font-style:italic;letter-spacing:-1px;}
+  .logo .hood{color:var(--lima);}
+  nav .links{display:flex;gap:20px;align-items:center;font-size:13.5px;}
+  nav .links a{color:var(--blanco);text-decoration:none;opacity:.85;}
+  .btn-nav{
+    background:var(--lima);color:var(--navy-osc)!important;font-weight:800;
+    padding:8px 18px;border-radius:24px;opacity:1!important;
+  }
+
+  /* hero */
+  .hero{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:40px;padding:7vh 6vw 10vh;flex-wrap:wrap;
+    background:radial-gradient(circle at 75% 20%, var(--azul-osc) 0%, var(--azul) 55%);
+  }
+  .hero-txt{max-width:560px;}
+  .hero-txt h1{
+    font-size:clamp(34px,5vw,56px);
+    line-height:1.08;font-weight:800;letter-spacing:-1px;
+    margin-bottom:18px;
+  }
+  .hero-txt h1 .lima{color:var(--lima);}
+  .hero-txt p{font-size:18px;color:#dfe2ff;margin-bottom:30px;max-width:460px;}
+  .cta{
+    display:inline-block;background:var(--lima);color:var(--navy-osc);
+    font-weight:800;font-size:16px;text-decoration:none;
+    padding:15px 34px;border-radius:32px;
+    box-shadow:0 10px 26px rgba(0,0,0,.3);
+    transition:transform .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px);}
+  .cta-sec{
+    display:inline-block;margin-left:14px;
+    border:1.5px solid var(--blanco);color:var(--blanco);
+    font-weight:700;font-size:15px;text-decoration:none;
+    padding:14px 30px;border-radius:32px;
+  }
+  .hero-trust{
+    margin-top:22px;font-size:14px;color:#dfe2ff;
+  }
+  .hero-trust b{color:var(--lima);}
+
+  /* teléfono mock */
+  .phone{
+    width:265px;height:540px;flex-shrink:0;
+    background:var(--navy-osc);
+    border-radius:36px;border:6px solid #131a44;
+    box-shadow:0 30px 60px rgba(0,0,0,.4);
+    padding:22px 16px;position:relative;
+    animation:flotar 5s ease-in-out infinite;
+  }
+  @keyframes flotar{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-14px) rotate(-2deg);}}
+  .phone .app-logo{font-size:16px;font-weight:800;font-style:italic;text-align:center;margin-bottom:14px;}
+  .phone .app-logo .hood{color:var(--lima);}
+  .match{
+    background:var(--navy);border-radius:14px;
+    padding:11px 14px;margin-bottom:10px;
+  }
+  .match .club{font-size:13px;font-weight:700;}
+  .match .det{font-size:11.5px;color:var(--gris);margin-top:3px;}
+  .match .cupo{
+    display:inline-block;margin-top:6px;
+    background:rgba(217,233,79,.16);color:var(--lima);
+    font-size:10.5px;font-weight:700;
+    padding:3px 9px;border-radius:11px;
+  }
+  .phone .btn-app{
+    position:absolute;bottom:22px;left:16px;right:16px;
+    background:var(--lima);color:var(--navy-osc);
+    text-align:center;font-weight:800;font-size:14px;
+    padding:12px;border-radius:26px;
+  }
+
+  /* secciones */
+  section{padding:8vh 6vw;}
+  .sec-title{font-size:clamp(25px,3.2vw,36px);font-weight:800;text-align:center;margin-bottom:10px;}
+  .sec-title .lima{color:var(--lima);}
+  .sec-sub{text-align:center;color:#dfe2ff;margin-bottom:44px;font-size:15.5px;max-width:640px;margin-left:auto;margin-right:auto;}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* qué es — beneficios */
+  .beneficios{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  .beneficio{
+    background:var(--navy);border-radius:16px;padding:24px 22px;
+    width:250px;text-align:center;
+  }
+  .beneficio .icono{font-size:32px;margin-bottom:10px;}
+  .beneficio h3{font-size:16px;margin-bottom:6px;}
+  .beneficio p{font-size:13.5px;color:var(--gris);}
+
+  /* cómo funciona — 5 pasos */
+  .pasos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .paso{
+    background:var(--navy);border-radius:16px;
+    padding:24px 18px;width:200px;text-align:center;
+  }
+  .paso .num{
+    display:inline-block;background:var(--lima);color:var(--navy-osc);
+    font-weight:800;width:30px;height:30px;border-radius:50%;
+    line-height:30px;margin-bottom:10px;
+  }
+  .paso h3{font-size:15px;margin-bottom:6px;}
+  .paso p{font-size:13px;color:var(--gris);}
+
+  /* ranking */
+  .ranking-box{
+    display:flex;gap:30px;justify-content:center;align-items:flex-start;flex-wrap:wrap;
+  }
+  .tabla-rank{
+    background:var(--navy);border-radius:18px;padding:26px;
+    width:min(420px,100%);
+  }
+  .tabla-rank h3{color:var(--lima);font-size:15px;margin-bottom:14px;letter-spacing:1px;}
+  .fila{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 6px;border-bottom:1px solid rgba(170,176,216,.15);font-size:14px;
+  }
+  .fila .pos{font-weight:800;color:var(--lima);width:24px;}
+  .fila .pts{margin-left:auto;color:var(--gris);font-size:13px;}
+  .rank-info{width:min(380px,100%);}
+  .rank-info ul{list-style:none;}
+  .rank-info li{
+    background:var(--navy);border-radius:12px;padding:14px 18px;
+    margin-bottom:12px;font-size:14.5px;
+  }
+  .rank-info li strong{color:var(--lima);}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .cat{
+    background:rgba(217,233,79,.14);color:var(--lima);
+    font-size:12px;font-weight:700;padding:5px 14px;border-radius:16px;
+  }
+
+  /* torneos */
+  .torneos{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  .torneo{
+    background:var(--navy);border-radius:16px;width:280px;overflow:hidden;
+  }
+  .torneo .head{
+    background:var(--azul-osc);padding:16px 20px;font-weight:800;font-size:15px;
+  }
+  .torneo .body{padding:16px 20px;font-size:13.5px;color:var(--gris);}
+  .torneo .body div{margin-bottom:6px;}
+  .torneo .estado{
+    display:inline-block;margin-top:8px;font-size:11px;font-weight:800;
+    padding:4px 12px;border-radius:12px;
+    background:rgba(217,233,79,.16);color:var(--lima);
+  }
+
+  /* comunidad / stats */
+  .stats{
+    display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+    background:var(--navy-osc);border-radius:22px;
+    padding:40px 30px;max-width:920px;margin:0 auto 36px;
+  }
+  .stat{text-align:center;min-width:160px;}
+  .stat .n{font-size:42px;font-weight:800;color:var(--lima);}
+  .stat .l{font-size:13.5px;color:var(--gris);margin-top:4px;}
+  .testimonios{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .testimonio{
+    background:var(--navy);border-radius:16px;padding:22px 24px;
+    width:290px;font-size:14px;font-style:italic;color:#dfe2ff;
+  }
+  .testimonio .quien{
+    display:flex;align-items:center;gap:10px;margin-top:14px;font-style:normal;
+  }
+  .testimonio .avatar{
+    width:38px;height:38px;border-radius:50%;flex-shrink:0;
+    background:var(--azul-osc);display:flex;align-items:center;justify-content:center;
+    font-size:17px;
+  }
+  .testimonio .quien b{font-size:13.5px;color:var(--lima);display:block;}
+  .testimonio .quien small{font-size:12px;color:var(--gris);}
+
+  /* clubes */
+  .clubes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:30px;}
+  .club-card{
+    width:210px;border-radius:16px;overflow:hidden;
+    background:var(--navy);
+  }
+  .club-card .foto{
+    height:110px;background:var(--azul-osc);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--gris);
+    border-bottom:2px dashed rgba(170,176,216,.3);
+  }
+  .club-card .info{padding:12px 16px;}
+  .club-card .info b{font-size:14px;display:block;}
+  .club-card .info small{font-size:12px;color:var(--gris);}
+  .mapa{
+    max-width:640px;margin:0 auto;height:180px;
+    background:var(--navy-osc);border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gris);font-size:14px;border:2px dashed rgba(170,176,216,.3);
+  }
+
+  /* franjas livianas (sumá tu club / profesores / sponsors) */
+  .franja{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;flex-wrap:wrap;
+    background:var(--navy);border-radius:20px;
+    padding:34px 38px;max-width:980px;margin:0 auto;
+  }
+  .franja.lima-bg{background:var(--lima);color:var(--navy-osc);}
+  .franja h2{font-size:clamp(20px,2.6vw,28px);font-weight:800;margin-bottom:8px;}
+  .franja p{font-size:14.5px;max-width:520px;}
+  .franja.lima-bg p{color:#3a4220;}
+  .franja:not(.lima-bg) p{color:var(--gris);}
+  .btn-franja{
+    background:var(--navy-osc);color:var(--lima);
+    font-weight:800;font-size:15px;text-decoration:none;
+    padding:14px 28px;border-radius:28px;white-space:nowrap;
+  }
+  .franja:not(.lima-bg) .btn-franja{background:var(--lima);color:var(--navy-osc);}
+
+  /* faq */
+  .faq{max-width:680px;margin:0 auto;}
+  details{
+    background:var(--navy);border-radius:12px;
+    margin-bottom:10px;overflow:hidden;
+  }
+  summary{
+    cursor:pointer;padding:16px 20px;font-weight:700;font-size:14.5px;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;
+  }
+  summary::after{content:"+";color:var(--lima);font-size:20px;font-weight:800;}
+  details[open] summary::after{content:"–";}
+  details p{padding:0 20px 16px;font-size:13.5px;color:var(--gris);}
+
+  /* descarga app */
+  .descarga{text-align:center;background:var(--navy-osc);}
+  .descarga h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin-bottom:12px;}
+  .descarga h2 span{color:var(--lima);}
+  .descarga p{color:var(--gris);margin-bottom:28px;}
+  .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .store{
+    display:flex;align-items:center;gap:10px;
+    background:#000;border:1px solid rgba(255,255,255,.25);
+    border-radius:12px;padding:10px 22px;text-decoration:none;color:#fff;
+  }
+  .store .ic{font-size:24px;}
+  .store .t{text-align:left;line-height:1.2;}
+  .store .t small{font-size:10px;color:#bbb;display:block;}
+  .store .t b{font-size:15px;}
+
+  /* footer / contacto */
+  footer{background:#131a44;padding:50px 6vw 30px;}
+  .foot-grid{
+    display:flex;gap:40px;justify-content:space-between;flex-wrap:wrap;
+    max-width:980px;margin:0 auto 30px;
+  }
+  .foot-col h4{color:var(--lima);font-size:14px;margin-bottom:12px;letter-spacing:1px;}
+  .foot-col a{display:block;color:var(--gris);text-decoration:none;font-size:13.5px;margin-bottom:8px;}
+  .foot-form input,.foot-form textarea{
+    width:100%;background:var(--navy-osc);border:1px solid rgba(170,176,216,.25);
+    border-radius:10px;padding:10px 14px;color:#fff;font-size:13px;
+    margin-bottom:8px;font-family:inherit;
+  }
+  .foot-form button{
+    background:var(--lima);color:var(--navy-osc);font-weight:800;
+    border:none;border-radius:20px;padding:10px 24px;cursor:pointer;font-size:13.5px;
+  }
+  .copy{text-align:center;color:var(--gris);font-size:12px;border-top:1px solid rgba(170,176,216,.15);padding-top:20px;}
+
+  .wsp{
+    position:fixed;bottom:22px;right:22px;z-index:98;
+    width:54px;height:54px;border-radius:50%;
+    background:#25d366;display:flex;align-items:center;justify-content:center;
+    font-size:25px;box-shadow:0 8px 22px rgba(0,0,0,.35);
+    text-decoration:none;
+  }
+
+  @media(max-width:860px){
+    nav .links a:not(.btn-nav){display:none;}
+    .hero{justify-content:center;text-align:center;}
+    .hero-txt p{margin-left:auto;margin-right:auto;}
+    .cta-sec{margin:14px 0 0;}
+    .franja{text-align:center;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="badge-concepto">MOCKUP · CONCEPTO</div>
+
+<nav>
+  <div class="logo">Padel<span class="hood">hood</span></div>
+  <div class="links">
+    <a href="#como">Cómo funciona</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#torneos">Torneos</a>
+    <a href="#clubes">Clubes</a>
+    <a href="#suma-club">Sumá tu club</a>
+    <a href="#descarga" class="btn-nav">Descargar app</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<header class="hero" id="inicio">
+  <div class="hero-txt">
+    <h1>Jugá, sumá puntos y<br><span class="lima">escalá en el ranking.</span></h1>
+    <p>Padelhood conecta a los clubes de pádel de Uruguay con jugadores como vos. Encontrá rivales de tu nivel, competí en torneos y subí en el ranking nacional.</p>
+    <a class="cta" href="#descarga">Descargar app</a>
+    <a class="cta-sec" href="#">Registrarme</a>
+    <div class="hero-trust">⭐ <b>24 clubes</b> · <b>1.800 jugadores</b> · en todo Uruguay</div>
+  </div>
+  <div class="phone">
+    <div class="app-logo">Padel<span class="hood">hood</span></div>
+    <div class="match"><div class="club">Club Carrasco Pádel</div><div class="det">Hoy 19:30 · Nivel intermedio</div><span class="cupo">Falta 1 jugador</span></div>
+    <div class="match"><div class="club">Punta Pádel Center</div><div class="det">Hoy 21:00 · Nivel avanzado</div><span class="cupo">Faltan 2 jugadores</span></div>
+    <div class="match"><div class="club">Pádel Pocitos</div><div class="det">Mañana 18:00 · Todos los niveles</div><span class="cupo">Cancha libre</span></div>
+    <div class="btn-app">Buscar partido</div>
+  </div>
+</header>
+
+<!-- 2. QUÉ ES -->
+<section id="que-es">
+  <h2 class="sec-title reveal">¿Qué es <span class="lima">Padelhood</span>?</h2>
+  <p class="sec-sub reveal">La plataforma que organiza el pádel amateur de Uruguay: te encuentra rivales de tu nivel, te mete en torneos y convierte cada partido en puntos para el ranking nacional.</p>
+  <div class="beneficios">
+    <div class="beneficio reveal"><div class="icono">🎯</div><h3>Rivales de tu nivel</h3><p>Se acabó el partido desparejo: jugás contra gente de tu categoría.</p></div>
+    <div class="beneficio reveal"><div class="icono">🏆</div><h3>Ranking nacional</h3><p>Cada partido suma. Mirá dónde estás parado en todo el país.</p></div>
+    <div class="beneficio reveal"><div class="icono">📅</div><h3>Torneos todo el año</h3><p>Inscribite desde la app y competí en los clubes asociados.</p></div>
+    <div class="beneficio reveal"><div class="icono">🤝</div><h3>Comunidad</h3><p>Jugadores, clubes y profesores, todos en un mismo lugar.</p></div>
+  </div>
+</section>
+
+<!-- 3. CÓMO FUNCIONA -->
+<section id="como">
+  <h2 class="sec-title reveal">¿Cómo funciona?</h2>
+  <p class="sec-sub reveal">Cinco pasos y estás compitiendo.</p>
+  <div class="pasos">
+    <div class="paso reveal"><span class="num">1</span><h3>Creá tu perfil</h3><p>Gratis, en menos de un minuto.</p></div>
+    <div class="paso reveal"><span class="num">2</span><h3>Encontrá jugadores</h3><p>De tu nivel y de tu zona.</p></div>
+    <div class="paso reveal"><span class="num">3</span><h3>Jugá partidos</h3><p>En los clubes asociados de todo el país.</p></div>
+    <div class="paso reveal"><span class="num">4</span><h3>Sumá puntos</h3><p>Cada resultado validado suma al ranking.</p></div>
+    <div class="paso reveal"><span class="num">5</span><h3>Escalá en el ranking</h3><p>Subí de categoría y medite con los mejores.</p></div>
+  </div>
+</section>
+
+<!-- 4. RANKING -->
+<section id="ranking">
+  <h2 class="sec-title reveal">Ranking <span class="lima">Nacional</span></h2>
+  <p class="sec-sub reveal">El primer ranking amateur de pádel de Uruguay. Jugás, validás el resultado, sumás puntos.</p>
+  <div class="ranking-box">
+    <div class="tabla-rank reveal">
+      <h3>TOP 5 — CATEGORÍA 4TA</h3>
+      <div class="fila"><span class="pos">1</span> M. Rodríguez <span class="pts">1.240 pts</span></div>
+      <div class="fila"><span class="pos">2</span> F. García <span class="pts">1.185 pts</span></div>
+      <div class="fila"><span class="pos">3</span> S. Techera <span class="pts">1.090 pts</span></div>
+      <div class="fila"><span class="pos">4</span> A. Olivera <span class="pts">1.015 pts</span></div>
+      <div class="fila"><span class="pos">5</span> D. Núñez <span class="pts">980 pts</span></div>
+    </div>
+    <div class="rank-info reveal">
+      <ul>
+        <li><strong>Sistema de puntos:</strong> ganás puntos por partido jugado, victoria y torneos. Los resultados los validan ambos jugadores.</li>
+        <li><strong>Categorías:</strong>
+          <div class="cats"><span class="cat">8va</span><span class="cat">7ma</span><span class="cat">6ta</span><span class="cat">5ta</span><span class="cat">4ta</span><span class="cat">Libre</span></div>
+        </li>
+        <li><strong>Ascensos:</strong> llegás al tope de tu categoría y subís a la siguiente.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TORNEOS -->
+<section id="torneos">
+  <h2 class="sec-title reveal">Torneos</h2>
+  <p class="sec-sub reveal">Competí, sumá puntos extra y ganate premios de los sponsors. Inscripción directa desde la app.</p>
+  <div class="torneos">
+    <div class="torneo reveal"><div class="head">Apertura Padelhood</div><div class="body"><div>📍 Club Carrasco Pádel</div><div>📅 12 y 13 de julio</div><div>🎾 Categorías 5ta y 4ta</div><span class="estado">INSCRIPCIONES ABIERTAS</span></div></div>
+    <div class="torneo reveal"><div class="head">Copa Interior</div><div class="body"><div>📍 Punta Pádel Center</div><div>📅 26 y 27 de julio</div><div>🎾 Todas las categorías</div><span class="estado">PRÓXIMAMENTE</span></div></div>
+    <div class="torneo reveal"><div class="head">Liga Nocturna</div><div class="body"><div>📍 Pádel Pocitos</div><div>📅 Todos los jueves</div><div>🎾 Categorías 7ma y 6ta</div><span class="estado">EN JUEGO</span></div></div>
+  </div>
+</section>
+
+<!-- 6. COMUNIDAD -->
+<section id="comunidad">
+  <h2 class="sec-title reveal">Una comunidad <span class="lima">que no para de crecer</span></h2>
+  <p class="sec-sub reveal"></p>
+  <div class="stats">
+    <div class="stat"><div class="n" data-target="24">0</div><div class="l">clubes asociados</div></div>
+    <div class="stat"><div class="n" data-target="1800">0</div><div class="l">jugadores registrados</div></div>
+    <div class="stat"><div class="n" data-target="5200">0</div><div class="l">partidos disputados</div></div>
+    <div class="stat"><div class="n" data-target="38">0</div><div class="l">torneos jugados</div></div>
+  </div>
+  <div class="testimonios">
+    <div class="testimonio reveal">"Arranqué en 8va sin conocer a nadie. Hoy juego tres veces por semana y voy segundo en mi categoría."
+      <div class="quien"><span class="avatar">🎾</span><span><b>Jugador de ejemplo</b><small>Categoría 7ma · Montevideo</small></span></div>
+    </div>
+    <div class="testimonio reveal">"Desde que estamos en Padelhood las canchas de la tarde, que antes quedaban vacías, se llenan solas."
+      <div class="quien"><span class="avatar">🏟️</span><span><b>Club de ejemplo</b><small>Club asociado · Canelones</small></span></div>
+    </div>
+    <div class="testimonio reveal">"Lo mejor es el ranking: cada partido vale algo. Le da otro sabor a jugar un martes a la noche."
+      <div class="quien"><span class="avatar">🎾</span><span><b>Jugadora de ejemplo</b><small>Categoría 5ta · Punta del Este</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CLUBES -->
+<section id="clubes">
+  <h2 class="sec-title reveal">Clubes asociados</h2>
+  <p class="sec-sub reveal">De Montevideo al interior. Directorio completo + beneficios por jugar en clubes de la red.</p>
+  <div class="clubes">
+    <div class="club-card reveal"><div class="foto">📷 Foto del club</div><div class="info"><b>Club de ejemplo 1</b><small>Montevideo · 4 canchas</small></div></div>
+    <div class="club-card reveal"><div class="foto">📷 Foto del club</div><div class="info"><b>Club de ejemplo 2</b><small>Punta del Este · 6 canchas</small></div></div>
+    <div class="club-card reveal"><div class="foto">📷 Foto del club</div><div class="info"><b>Club de ejemplo 3</b><small>Salto · 3 canchas</small></div></div>
+    <div class="club-card reveal"><div class="foto">📷 Foto del club</div><div class="info"><b>Club de ejemplo 4</b><small>Canelones · 2 canchas</small></div></div>
+    <div class="club-card reveal"><div class="foto">🎾 ¿Y el tuyo?</div><div class="info"><b>+ Sumá tu club</b><small>Unite a la red</small></div></div>
+  </div>
+  <div class="mapa reveal">🗺️ Acá va el mapa interactivo de Uruguay con todos los clubes</div>
+</section>
+
+<!-- 8. SUMÁ TU CLUB -->
+<section id="suma-club">
+  <div class="franja lima-bg reveal">
+    <div>
+      <h2>¿Tenés un club? Sumalo a la red.</h2>
+      <p>Más visibilidad, más jugadores en tus canchas, torneos organizados desde la plataforma y captación directa de nuevos clientes.</p>
+    </div>
+    <a class="btn-franja" href="#">Quiero registrar mi club</a>
+  </div>
+</section>
+
+<!-- 9. PROFESORES -->
+<section id="profesores" style="padding-top:0;">
+  <div class="franja reveal">
+    <div>
+      <h2>¿Sos profesor de pádel?</h2>
+      <p>Aparecé en el directorio de profesores, llegá a los jugadores de tu zona y llená tus horarios de clases.</p>
+    </div>
+    <a class="btn-franja" href="#">Solicitar incorporación</a>
+  </div>
+</section>
+
+<!-- 10. SPONSORS -->
+<section id="sponsors" style="padding-top:0;">
+  <div class="franja reveal">
+    <div>
+      <h2>Sponsors y partners</h2>
+      <p>Tu marca frente a miles de jugadores activos en todo Uruguay: en la app, en los torneos y en los clubes. <em>(acá van los logos de sponsors actuales)</em></p>
+    </div>
+    <a class="btn-franja" href="#">Quiero ser sponsor</a>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section id="faq">
+  <h2 class="sec-title reveal">Preguntas frecuentes</h2>
+  <p class="sec-sub reveal"></p>
+  <div class="faq reveal">
+    <details><summary>¿La app es gratuita?</summary><p>Sí, registrarte y usar Padelhood es gratis. [texto a definir con el cliente]</p></details>
+    <details><summary>¿Cómo funciona el ranking?</summary><p>Cada partido validado suma puntos según el resultado y la categoría. [texto a definir]</p></details>
+    <details><summary>¿Quién valida los resultados?</summary><p>Ambos jugadores confirman el resultado desde la app. [texto a definir]</p></details>
+    <details><summary>¿Cómo me inscribo a un torneo?</summary><p>Desde la sección Torneos de la app, con un toque. [texto a definir]</p></details>
+    <details><summary>¿Cómo registro mi club?</summary><p>Desde "Sumá tu club" dejás tus datos y el equipo de Padelhood te contacta. [texto a definir]</p></details>
+  </div>
+</section>
+
+<!-- 12. DESCARGA -->
+<section class="descarga" id="descarga">
+  <h2>Tu próximo partido <span>te está esperando</span></h2>
+  <p>Descargá la app y sumate a la comunidad de pádel más activa de Uruguay.</p>
+  <div class="stores">
+    <a class="store" href="#"><span class="ic"></span><span class="t"><small>Descargala en el</small><b>App Store</b></span></a>
+    <a class="store" href="#"><span class="ic">▶</span><span class="t"><small>Disponible en</small><b>Google Play</b></span></a>
+    <a class="store" href="#" style="background:var(--lima);color:var(--navy-osc);border:none;"><span class="t"><b>Registro anticipado</b></span></a>
+  </div>
+</section>
+
+<!-- 13. CONTACTO / FOOTER -->
+<footer id="contacto">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="logo" style="margin-bottom:14px;">Padel<span class="hood">hood</span></div>
+      <a href="#">📷 Instagram</a>
+      <a href="#">💬 WhatsApp</a>
+      <a href="#">✉️ hola@padelhooduy.com</a>
+    </div>
+    <div class="foot-col">
+      <h4>SECCIONES</h4>
+      <a href="#que-es">Qué es Padelhood</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#torneos">Torneos</a>
+      <a href="#clubes">Clubes</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </div>
+    <div class="foot-col">
+      <h4>SUMATE</h4>
+      <a href="#suma-club">Sumá tu club</a>
+      <a href="#profesores">Profesores</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#descarga">Descargar app</a>
+    </div>
+    <div class="foot-col foot-form" style="min-width:240px;">
+      <h4>CONTACTO</h4>
+      <input type="text" placeholder="Tu nombre">
+      <input type="email" placeholder="Tu correo">
+      <textarea rows="2" placeholder="Mensaje"></textarea>
+      <button>Enviar</button>
+    </div>
+  </div>
+  <div class="copy">Mockup conceptual — Propuesta de landing page para Padelhood · Junio 2026 · Santiago Piguillem</div>
+</footer>
+
+<a class="wsp" href="#" title="WhatsApp">💬</a>
+
+<script>
+  // aparición al scrollear
+  const obs = new IntersectionObserver(es => {
+    es.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'), (i%4)*120); obs.unobserve(e.target);} });
+  }, {threshold:.18});
+  document.querySelectorAll('.reveal, .paso, .beneficio').forEach(p => obs.observe(p));
+
+  // contadores animados
+  const obsN = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      obsN.unobserve(e.target);
+      const fin = +e.target.dataset.target, dur = 1400, t0 = performance.now();
+      const tick = t => {
+        const p = Math.min((t - t0)/dur, 1);
+        e.target.textContent = Math.floor(fin * (1-Math.pow(1-p,3))).toLocaleString('es-UY') + (p===1 ? '+' : '');
+        if(p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('.stat .n').forEach(n => obsN.observe(n));
+</script>
+
+</body>
+</html>
