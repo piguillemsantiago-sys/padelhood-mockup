@@ -28,7 +28,7 @@
 
   /* etiqueta de concepto */
   .badge-concepto{
-    position:fixed;top:14px;right:14px;z-index:99;
+    position:fixed;bottom:18px;left:16px;z-index:99;
     background:rgba(27,34,80,.9);
     border:1px solid var(--lima);
     color:var(--lima);
@@ -53,11 +53,14 @@
 
   /* hero */
   .hero{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:40px;padding:56px 6vw 72px;flex-wrap:wrap;
+    display:grid;align-items:center;justify-content:space-between;
+    grid-template-columns:minmax(0,560px) auto;
+    grid-template-areas:"txt phone" "ctas phone";
+    column-gap:40px;padding:56px 6vw 72px;
     background:radial-gradient(circle at 75% 20%, var(--azul-osc) 0%, var(--azul) 55%);
   }
-  .hero-txt{max-width:560px;}
+  .hero-txt{grid-area:txt;align-self:end;}
+  .hero-ctas{grid-area:ctas;align-self:start;}
   .hero-txt h1{
     font-size:clamp(34px,5vw,56px);
     line-height:1.08;font-weight:800;letter-spacing:-1px;
@@ -86,7 +89,8 @@
 
   /* teléfono mock */
   .phone{
-    width:265px;height:540px;flex-shrink:0;
+    grid-area:phone;
+    width:235px;height:485px;flex-shrink:0;
     background:var(--navy-osc);
     border-radius:36px;border:6px solid #131a44;
     box-shadow:0 30px 60px rgba(0,0,0,.4);
@@ -124,29 +128,29 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease, transform .6s ease;}
   .reveal.visible{opacity:1;transform:translateY(0);}
 
-  /* qué es — beneficios */
-  .beneficios{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  /* qué es — beneficios: 2 arriba, 2 abajo */
+  .beneficios{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:18px;justify-content:center;}
   .beneficio{
     background:var(--navy);border-radius:16px;padding:24px 22px;
-    width:250px;text-align:center;
+    text-align:center;
   }
   .beneficio .icono{font-size:32px;margin-bottom:10px;}
   .beneficio h3{font-size:16px;margin-bottom:6px;}
   .beneficio p{font-size:13.5px;color:var(--gris);}
 
-  /* cómo funciona — 5 pasos */
-  .pasos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  /* cómo funciona — 5 pasos en fila */
+  .pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1100px;margin:0 auto;}
   .paso{
     background:var(--navy);border-radius:16px;
-    padding:24px 18px;width:200px;text-align:center;
+    padding:22px 14px;text-align:center;
   }
   .paso .num{
     display:inline-block;background:var(--lima);color:var(--navy-osc);
     font-weight:800;width:30px;height:30px;border-radius:50%;
     line-height:30px;margin-bottom:10px;
   }
-  .paso h3{font-size:15px;margin-bottom:6px;}
-  .paso p{font-size:13px;color:var(--gris);}
+  .paso h3{font-size:14.5px;margin-bottom:6px;}
+  .paso p{font-size:12.5px;color:var(--gris);}
 
   /* ranking */
   .ranking-box{
@@ -176,10 +180,10 @@
     font-size:12px;font-weight:700;padding:5px 14px;border-radius:16px;
   }
 
-  /* torneos */
-  .torneos{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  /* torneos — en fila */
+  .torneos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto;}
   .torneo{
-    background:var(--navy);border-radius:16px;width:280px;overflow:hidden;
+    background:var(--navy);border-radius:16px;overflow:hidden;
   }
   .torneo .head{
     background:var(--azul-osc);padding:16px 20px;font-weight:800;font-size:15px;
@@ -322,30 +326,43 @@
     /* etiqueta de concepto: abajo a la izquierda, no pisa el menú */
     .badge-concepto{top:auto;bottom:18px;left:14px;right:auto;font-size:10px;padding:5px 10px;}
 
-    .hero{justify-content:center;text-align:center;padding:36px 22px 56px;gap:34px;}
+    /* hero: título → teléfono → botones */
+    .hero{grid-template-columns:1fr;grid-template-areas:"txt" "phone" "ctas";justify-items:center;text-align:center;padding:36px 22px 56px;row-gap:28px;}
     .hero-txt{width:100%;max-width:100%;}
     .hero-txt h1{font-size:32px;}
-    .hero-txt p{margin-left:auto;margin-right:auto;font-size:16px;max-width:100%;}
+    .hero-txt p{margin:0 auto;font-size:16px;max-width:100%;}
+    .hero-ctas{width:100%;}
     .cta,.cta-sec{display:block;margin:0 auto 12px;max-width:300px;text-align:center;}
     .hero-trust{margin-top:14px;font-size:13px;}
-    .phone{width:235px;height:480px;padding:18px 13px;}
+    .phone{width:200px;height:415px;padding:15px 11px;animation:none;}
+    .phone .match{padding:8px 10px;margin-bottom:8px;}
+    .phone .match .club{font-size:11.5px;}
+    .phone .match .det{font-size:10px;}
+    .phone .btn-app{font-size:12px;padding:10px;bottom:16px;}
 
     section{padding:44px 20px;}
     .sec-sub{margin-bottom:28px;font-size:14.5px;}
 
-    .beneficios{gap:12px;}
-    .beneficio{width:100%;max-width:380px;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;}
-    .beneficio .icono{font-size:26px;margin:0;}
+    /* qué es: 2 y 2 */
+    .beneficios{grid-template-columns:1fr 1fr;gap:10px;}
+    .beneficio{padding:16px 10px;}
+    .beneficio .icono{font-size:24px;margin-bottom:6px;}
+    .beneficio h3{font-size:13.5px;}
+    .beneficio p{font-size:11.5px;}
 
-    .pasos{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-    .paso{width:auto;padding:18px 12px;}
-    .paso:last-child{grid-column:1/-1;}
+    /* cómo funciona: 5 en fila, compactos */
+    .pasos{grid-template-columns:repeat(5,1fr);gap:6px;}
+    .paso{padding:12px 4px;border-radius:12px;}
+    .paso .num{width:24px;height:24px;line-height:24px;font-size:12px;margin-bottom:6px;}
+    .paso h3{font-size:10.5px;margin-bottom:0;}
+    .paso p{display:none;}
 
     .ranking-box{gap:18px;}
     .tabla-rank{padding:20px;}
 
-    .torneos{gap:12px;}
-    .torneo{width:100%;max-width:380px;}
+    /* torneos: en fila, deslizable con el dedo */
+    .torneos{display:flex;justify-content:flex-start;overflow-x:auto;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
+    .torneo{flex:0 0 230px;width:230px;}
 
     .stats{padding:26px 14px;gap:8px;border-radius:18px;}
     .stat{min-width:140px;}
@@ -394,6 +411,8 @@
   <div class="hero-txt">
     <h1>Jugá, sumá puntos y<br><span class="lima">escalá en el ranking.</span></h1>
     <p>Padelhood conecta a los clubes de pádel de Uruguay con jugadores como vos. Encontrá rivales de tu nivel, competí en torneos y subí en el ranking nacional.</p>
+  </div>
+  <div class="hero-ctas">
     <a class="cta" href="#descarga">Descargar app</a>
     <a class="cta-sec" href="#">Registrarme</a>
     <div class="hero-trust">⭐ <b>24 clubes</b> · <b>1.800 jugadores</b> · en todo Uruguay</div>
