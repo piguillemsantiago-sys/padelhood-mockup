@@ -3,25 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Padelhood — Mockup landing (concepto)</title>
+<title>padelhood. — Mockup landing (concepto)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --azul:#4253f0;
-    --azul-osc:#2f3cc4;
-    --navy:#252e66;
-    --navy-osc:#1b2250;
-    --lima:#d9e94f;
+    --azul:#1843e8;
+    --azul-osc:#0f2fb8;
+    --navy:#112c9c;
+    --navy-osc:#0c2070;
+    --lima:#c3e83c;
     --blanco:#ffffff;
-    --gris:#aab0d8;
+    --gris:#9fb0e8;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Segoe UI',system-ui,sans-serif;
+    font-family:'Nunito','Segoe UI',system-ui,sans-serif;
     background:var(--azul);
     color:var(--blanco);
     overflow-x:hidden;
   }
+  h1,h2,h3,.logo{font-family:'Baloo 2','Segoe UI',sans-serif;}
 
   /* etiqueta de concepto */
   .badge-concepto{
@@ -39,7 +42,7 @@
     padding:18px 5vw;position:sticky;top:0;z-index:90;
     background:rgba(66,83,240,.92);backdrop-filter:blur(8px);
   }
-  .logo{font-size:24px;font-weight:800;font-style:italic;letter-spacing:-1px;}
+  .logo{font-size:25px;font-weight:700;letter-spacing:-.5px;color:var(--lima);}
   .logo .hood{color:var(--lima);}
   nav .links{display:flex;gap:20px;align-items:center;font-size:13.5px;}
   nav .links a{color:var(--blanco);text-decoration:none;opacity:.85;}
@@ -91,7 +94,7 @@
     animation:flotar 5s ease-in-out infinite;
   }
   @keyframes flotar{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-14px) rotate(-2deg);}}
-  .phone .app-logo{font-size:16px;font-weight:800;font-style:italic;text-align:center;margin-bottom:14px;}
+  .phone .app-logo{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:700;text-align:center;margin-bottom:14px;color:var(--lima);}
   .phone .app-logo .hood{color:var(--lima);}
   .match{
     background:var(--navy);border-radius:14px;
@@ -326,7 +329,7 @@
 <div class="badge-concepto">MOCKUP · CONCEPTO</div>
 
 <nav>
-  <div class="logo">Padel<span class="hood">hood</span></div>
+  <div class="logo">padelhood<span class="hood">.</span></div>
   <div class="links">
     <a href="#como">Cómo funciona</a>
     <a href="#ranking">Ranking</a>
@@ -347,7 +350,7 @@
     <div class="hero-trust">⭐ <b>24 clubes</b> · <b>1.800 jugadores</b> · en todo Uruguay</div>
   </div>
   <div class="phone">
-    <div class="app-logo">Padel<span class="hood">hood</span></div>
+    <div class="app-logo">padelhood<span class="hood">.</span></div>
     <div class="match"><div class="club">Club Carrasco Pádel</div><div class="det">Hoy 19:30 · Nivel intermedio</div><span class="cupo">Falta 1 jugador</span></div>
     <div class="match"><div class="club">Punta Pádel Center</div><div class="det">Hoy 21:00 · Nivel avanzado</div><span class="cupo">Faltan 2 jugadores</span></div>
     <div class="match"><div class="club">Pádel Pocitos</div><div class="det">Mañana 18:00 · Todos los niveles</div><span class="cupo">Cancha libre</span></div>
@@ -357,7 +360,7 @@
 
 <!-- 2. QUÉ ES -->
 <section id="que-es">
-  <h2 class="sec-title reveal">¿Qué es <span class="lima">Padelhood</span>?</h2>
+  <h2 class="sec-title reveal">¿Qué es <span class="lima">padelhood.</span>?</h2>
   <p class="sec-sub reveal">La plataforma que organiza el pádel amateur de Uruguay: te encuentra rivales de tu nivel, te mete en torneos y convierte cada partido en puntos para el ranking nacional.</p>
   <div class="beneficios">
     <div class="beneficio reveal"><div class="icono">🎯</div><h3>Rivales de tu nivel</h3><p>Se acabó el partido desparejo: jugás contra gente de tu categoría.</p></div>
@@ -514,7 +517,7 @@
 <footer id="contacto">
   <div class="foot-grid">
     <div class="foot-col">
-      <div class="logo" style="margin-bottom:14px;">Padel<span class="hood">hood</span></div>
+      <div class="logo" style="margin-bottom:14px;">padelhood<span class="hood">.</span></div>
       <a href="#">📷 Instagram</a>
       <a href="#">💬 WhatsApp</a>
       <a href="#">✉️ hola@padelhooduy.com</a>
