@@ -55,8 +55,8 @@
   .hero{
     display:grid;align-items:center;justify-content:space-between;
     grid-template-columns:minmax(0,560px) auto;
-    grid-template-areas:"txt phone" "ctas phone";
-    column-gap:40px;padding:56px 6vw 72px;
+    grid-template-areas:"txt phone" "ctas phone" "stats stats";
+    column-gap:40px;padding:56px 6vw 64px;
     background:radial-gradient(circle at 75% 20%, var(--azul-osc) 0%, var(--azul) 55%);
   }
   .hero-txt{grid-area:txt;align-self:end;}
@@ -82,10 +82,18 @@
     font-weight:700;font-size:15px;text-decoration:none;
     padding:14px 30px;border-radius:32px;
   }
-  .hero-trust{
-    margin-top:22px;font-size:14px;color:#dfe2ff;
+  /* números de impacto del hero */
+  .hero-stats{
+    grid-area:stats;
+    display:flex;justify-content:center;gap:54px;flex-wrap:wrap;
+    margin-top:40px;
   }
-  .hero-trust b{color:var(--lima);}
+  .hs{text-align:center;}
+  .hs .n{
+    font-family:'Baloo 2',sans-serif;
+    font-size:44px;font-weight:800;color:var(--lima);line-height:1;
+  }
+  .hs .l{font-size:13.5px;color:#dfe2ff;margin-top:5px;}
 
   /* teléfono mock */
   .phone{
@@ -180,19 +188,19 @@
     font-size:12px;font-weight:700;padding:5px 14px;border-radius:16px;
   }
 
-  /* torneos — en fila */
-  .torneos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto;}
+  /* torneos — en fila, compactos */
+  .torneos{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;max-width:1060px;margin:0 auto;}
   .torneo{
-    background:var(--navy);border-radius:16px;overflow:hidden;
+    background:var(--navy);border-radius:14px;overflow:hidden;
   }
   .torneo .head{
-    background:var(--azul-osc);padding:16px 20px;font-weight:800;font-size:15px;
+    background:var(--azul-osc);padding:12px 16px;font-weight:800;font-size:13.5px;
   }
-  .torneo .body{padding:16px 20px;font-size:13.5px;color:var(--gris);}
-  .torneo .body div{margin-bottom:6px;}
+  .torneo .body{padding:12px 16px;font-size:12.5px;color:var(--gris);}
+  .torneo .body div{margin-bottom:5px;}
   .torneo .estado{
-    display:inline-block;margin-top:8px;font-size:11px;font-weight:800;
-    padding:4px 12px;border-radius:12px;
+    display:inline-block;margin-top:6px;font-size:10px;font-weight:800;
+    padding:3px 10px;border-radius:11px;
     background:rgba(217,233,79,.16);color:var(--lima);
   }
 
@@ -315,9 +323,10 @@
     position:fixed;bottom:22px;right:22px;z-index:98;
     width:54px;height:54px;border-radius:50%;
     background:#25d366;display:flex;align-items:center;justify-content:center;
-    font-size:25px;box-shadow:0 8px 22px rgba(0,0,0,.35);
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
     text-decoration:none;
   }
+  .wsp img{width:30px;height:30px;filter:brightness(0) invert(1);}
 
   @media(max-width:860px){
     nav{padding:14px 20px;}
@@ -327,13 +336,15 @@
     .badge-concepto{top:auto;bottom:18px;left:14px;right:auto;font-size:10px;padding:5px 10px;}
 
     /* hero: título → teléfono → botones */
-    .hero{grid-template-columns:1fr;grid-template-areas:"txt" "phone" "ctas";justify-items:center;text-align:center;padding:36px 22px 56px;row-gap:28px;}
+    .hero{grid-template-columns:1fr;grid-template-areas:"txt" "phone" "ctas" "stats";justify-items:center;text-align:center;padding:36px 22px 48px;row-gap:28px;}
     .hero-txt{width:100%;max-width:100%;}
     .hero-txt h1{font-size:32px;}
     .hero-txt p{margin:0 auto;font-size:16px;max-width:100%;}
     .hero-ctas{width:100%;}
     .cta,.cta-sec{display:block;margin:0 auto 12px;max-width:300px;text-align:center;}
-    .hero-trust{margin-top:14px;font-size:13px;}
+    .hero-stats{gap:22px;margin-top:0;}
+    .hs .n{font-size:30px;}
+    .hs .l{font-size:11px;}
     .phone{width:200px;height:415px;padding:15px 11px;animation:none;}
     .phone .match{padding:8px 10px;margin-bottom:8px;}
     .phone .match .club{font-size:11.5px;}
@@ -361,8 +372,8 @@
     .tabla-rank{padding:20px;}
 
     /* torneos: en fila, deslizable con el dedo */
-    .torneos{display:flex;justify-content:flex-start;overflow-x:auto;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
-    .torneo{flex:0 0 230px;width:230px;}
+    .torneos{display:flex;justify-content:flex-start;overflow-x:auto;gap:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
+    .torneo{flex:0 0 195px;width:195px;}
 
     .stats{padding:26px 14px;gap:8px;border-radius:18px;}
     .stat{min-width:140px;}
@@ -415,7 +426,11 @@
   <div class="hero-ctas">
     <a class="cta" href="#descarga">Descargar app</a>
     <a class="cta-sec" href="#">Registrarme</a>
-    <div class="hero-trust">⭐ <b>24 clubes</b> · <b>1.800 jugadores</b> · en todo Uruguay</div>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><div class="n" data-target="24">0</div><div class="l">clubes asociados</div></div>
+    <div class="hs"><div class="n" data-target="1800">0</div><div class="l">jugadores activos</div></div>
+    <div class="hs"><div class="n">📍</div><div class="l">en todo Uruguay</div></div>
   </div>
   <div class="phone">
     <div class="app-logo">padelhood<span class="hood">.</span></div>
@@ -484,6 +499,7 @@
     <div class="torneo reveal"><div class="head">Apertura Padelhood</div><div class="body"><div>📍 Club Carrasco Pádel</div><div>📅 12 y 13 de julio</div><div>🎾 Categorías 5ta y 4ta</div><span class="estado">INSCRIPCIONES ABIERTAS</span></div></div>
     <div class="torneo reveal"><div class="head">Copa Interior</div><div class="body"><div>📍 Punta Pádel Center</div><div>📅 26 y 27 de julio</div><div>🎾 Todas las categorías</div><span class="estado">PRÓXIMAMENTE</span></div></div>
     <div class="torneo reveal"><div class="head">Liga Nocturna</div><div class="body"><div>📍 Pádel Pocitos</div><div>📅 Todos los jueves</div><div>🎾 Categorías 7ma y 6ta</div><span class="estado">EN JUEGO</span></div></div>
+    <div class="torneo reveal"><div class="head">Copa Femenina</div><div class="body"><div>📍 Club de ejemplo</div><div>📅 9 y 10 de agosto</div><div>🎾 Damas, todas las categorías</div><span class="estado">PRÓXIMAMENTE</span></div></div>
   </div>
 </section>
 
@@ -492,10 +508,9 @@
   <h2 class="sec-title reveal">Una comunidad <span class="lima">que no para de crecer</span></h2>
   <p class="sec-sub reveal"></p>
   <div class="stats">
-    <div class="stat"><div class="n" data-target="24">0</div><div class="l">clubes asociados</div></div>
-    <div class="stat"><div class="n" data-target="1800">0</div><div class="l">jugadores registrados</div></div>
     <div class="stat"><div class="n" data-target="5200">0</div><div class="l">partidos disputados</div></div>
     <div class="stat"><div class="n" data-target="38">0</div><div class="l">torneos jugados</div></div>
+    <div class="stat"><div class="n" data-target="320">0</div><div class="l">partidos por semana</div></div>
   </div>
   <div class="testimonios">
     <div class="testimonio reveal">"Arranqué en 8va sin conocer a nadie. Hoy juego tres veces por semana y voy segundo en mi categoría."
@@ -616,7 +631,7 @@
   <div class="copy">Mockup conceptual — Propuesta de landing page para Padelhood · Junio 2026 · Santiago Piguillem</div>
 </footer>
 
-<a class="wsp" href="#" title="WhatsApp">💬</a>
+<a class="wsp" href="#" title="WhatsApp"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/whatsapp.svg" alt="WhatsApp"></a>
 
 <script>
   // aparición al scrollear
@@ -639,7 +654,7 @@
       requestAnimationFrame(tick);
     });
   }, {threshold:.6});
-  document.querySelectorAll('.stat .n').forEach(n => obsN.observe(n));
+  document.querySelectorAll('[data-target]').forEach(n => obsN.observe(n));
 </script>
 
 </body>
