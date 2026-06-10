@@ -54,7 +54,7 @@
   /* hero */
   .hero{
     display:flex;align-items:center;justify-content:space-between;
-    gap:40px;padding:7vh 6vw 10vh;flex-wrap:wrap;
+    gap:40px;padding:56px 6vw 72px;flex-wrap:wrap;
     background:radial-gradient(circle at 75% 20%, var(--azul-osc) 0%, var(--azul) 55%);
   }
   .hero-txt{max-width:560px;}
@@ -116,7 +116,7 @@
   }
 
   /* secciones */
-  section{padding:8vh 6vw;}
+  section{padding:64px 6vw;}
   .sec-title{font-size:clamp(25px,3.2vw,36px);font-weight:800;text-align:center;margin-bottom:10px;}
   .sec-title .lima{color:var(--lima);}
   .sec-sub{text-align:center;color:#dfe2ff;margin-bottom:44px;font-size:15.5px;max-width:640px;margin-left:auto;margin-right:auto;}
@@ -316,11 +316,60 @@
   }
 
   @media(max-width:860px){
+    nav{padding:14px 20px;}
     nav .links a:not(.btn-nav){display:none;}
-    .hero{justify-content:center;text-align:center;}
-    .hero-txt p{margin-left:auto;margin-right:auto;}
-    .cta-sec{margin:14px 0 0;}
-    .franja{text-align:center;justify-content:center;}
+
+    /* etiqueta de concepto: abajo a la izquierda, no pisa el menú */
+    .badge-concepto{top:auto;bottom:18px;left:14px;right:auto;font-size:10px;padding:5px 10px;}
+
+    .hero{justify-content:center;text-align:center;padding:36px 22px 56px;gap:34px;}
+    .hero-txt{width:100%;max-width:100%;}
+    .hero-txt h1{font-size:32px;}
+    .hero-txt p{margin-left:auto;margin-right:auto;font-size:16px;max-width:100%;}
+    .cta,.cta-sec{display:block;margin:0 auto 12px;max-width:300px;text-align:center;}
+    .hero-trust{margin-top:14px;font-size:13px;}
+    .phone{width:235px;height:480px;padding:18px 13px;}
+
+    section{padding:44px 20px;}
+    .sec-sub{margin-bottom:28px;font-size:14.5px;}
+
+    .beneficios{gap:12px;}
+    .beneficio{width:100%;max-width:380px;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;}
+    .beneficio .icono{font-size:26px;margin:0;}
+
+    .pasos{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .paso{width:auto;padding:18px 12px;}
+    .paso:last-child{grid-column:1/-1;}
+
+    .ranking-box{gap:18px;}
+    .tabla-rank{padding:20px;}
+
+    .torneos{gap:12px;}
+    .torneo{width:100%;max-width:380px;}
+
+    .stats{padding:26px 14px;gap:8px;border-radius:18px;}
+    .stat{min-width:140px;}
+    .stat .n{font-size:30px;}
+    .stat .l{font-size:12px;}
+
+    .testimonios{gap:12px;}
+    .testimonio{width:100%;max-width:380px;}
+
+    .clubes{gap:10px;}
+    .club-card{width:calc(50% - 5px);max-width:185px;}
+    .club-card .foto{height:80px;font-size:11.5px;}
+    .club-card .info{padding:10px 12px;}
+    .club-card .info b{font-size:12.5px;}
+    .club-card .info small{font-size:11px;}
+    .mapa{height:140px;font-size:13px;}
+
+    .franja{text-align:center;justify-content:center;padding:26px 22px;gap:16px;}
+
+    .stores{flex-direction:column;align-items:center;}
+    .store{width:220px;justify-content:center;}
+
+    .foot-grid{gap:26px;}
+    .wsp{width:48px;height:48px;font-size:22px;}
   }
 </style>
 </head>
